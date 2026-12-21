@@ -1,0 +1,266 @@
+
+{% extends "base.html" %}
+
+{% block title %}Equipment Marketplace | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <p class="text-success fw-semibold mb-1">EXPLORE EQUIPMENT</p>
+            <h2 class="fw-bold mb-1">Equipment Marketplace</h2>
+            <p class="text-muted mb-0">
+                Find and explore agricultural equipment available for rent.
+            </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+
+           <a href="{{ url_for('renter.dashboard') }}"
+              class="btn btn-outline-success btn-sm">
+             <i class="bi bi-grid me-1"></i>
+             Dashboard
+           </a>
+
+          <span class="text-muted small">
+          <i class="bi bi-tractor me-1"></i>
+          {{ equipment_list|length }} equipment found
+          </span>
+
+        </div>
+    </div>
+
+    <div class="adicrop-card p-3 p-md-4 mb-4">
+
+        <form method="GET" action="{{ url_for('renter.marketplace') }}">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-lg-4">
+                    <label class="form-label fw-semibold">Search Equipment</label>
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="e.g. Tractor, Harvester..."
+                        value="{{ search }}"
+                    >
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label fw-semibold">Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+
+                        {% for item in categories %}
+                            <option
+                                value="{{ item }}"
+                                {% if selected_category == item %}selected{% endif %}
+                            >
+                                {{ item }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label fw-semibold">Location</label>
+                    <input
+                        type="text"
+                        name="location"
+                        class="form-control"
+                        placeholder="Enter location"
+                        value="{{ location }}"
+                    >
+                </div>
+
+                <div class="col-lg-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-adicrop w-100">
+                        <i class="bi bi-search me-1"></i> Search
+                    </button>
+                </div>
+
+                <div class="col-12">
+                    <a href="{{ url_for('renter.marketplace') }}"
+                       class="text-success text-decoration-none small fw-semibold">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Clear all filters
+                    </a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+        <div class="row g-4">
+
+            {% for equipment in equipment_list %}
+
+            <div class="col-md-6 col-xl-4">
+
+                <div class="adicrop-card h-100 overflow-hidden">
+
+
+        
+
+<div class="position-relative bg-light"
+     style="height: 150px; overflow: hidden;">
+
+    {% if equipment.image_url %}
+        <img
+            src="{{ equipment.image_url }}"
+            alt="{{ equipment.name }}"
+            class="w-100 h-100"
+            style="object-fit: contain; padding: 8px;"
+            loading="lazy"
+        >
+    {% else %}
+        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+            <i class="bi bi-image fs-1 mb-2"></i>
+            <span class="small">Equipment image unavailable</span>
+        </div>
+    {% endif %}
+
+    <span class="badge bg-success position-absolute top-0 end-0 m-3">
+        Available
+    </span>
+
+</div>
+<div class="p-4 pb-2">
+
+    <h5 class="fw-bold mb-1">{{ equipment.name }}</h5>
+
+    <span class="text-muted small">
+        {{ equipment.category }}
+    </span>
+
+    <p class="text-muted small mt-3 mb-0"
+       style="min-height: 48px;">
+       {{ (equipment.description or "No description provided.")[:100] }}
+       {% if equipment.description and equipment.description|length > 100 %}...{% endif %}
+    </p>
+
+</div>
+
+
+                    <div class="px-4 pb-3">
+
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                            <i class="bi bi-geo-alt text-success"></i>
+                            {{ equipment.location }}
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2 text-muted small mb-3">
+                            <i class="bi bi-person-circle text-success"></i>
+                            Owner: {{ equipment.owner_name }}
+                        </div>
+
+                        <hr>
+
+                        <p class="fw-semibold small mb-2">Rental Pricing</p>
+
+                        <div class="row g-2">
+
+                            <div class="col-6">
+                                <div class="bg-light rounded-3 p-3">
+                                    <p class="text-muted small mb-1">Hourly</p>
+                                    <h6 class="fw-bold mb-0">
+                                        ₹{{ "%.2f"|format(equipment.hourly_rate) }}
+                                    </h6>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="bg-light rounded-3 p-3">
+                                    <p class="text-muted small mb-1">Daily</p>
+                                    <h6 class="fw-bold mb-0">
+                                        ₹{{ "%.2f"|format(equipment.daily_rate) }}
+                                    </h6>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-3">
+
+                            {% if equipment.driver_available %}
+
+                                <div class="rounded-3 bg-success bg-opacity-10 p-3">
+                                    <p class="text-success fw-semibold small mb-2">
+                                        <i class="bi bi-person-check me-1"></i>
+                                        Driver Available
+                                    </p>
+
+                                    <div class="d-flex justify-content-between small">
+                                        <span>Hourly with driver</span>
+                                        <strong>₹{{ "%.2f"|format(equipment.hourly_combined_rate) }}</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between small mt-1">
+                                        <span>Daily with driver</span>
+                                        <strong>₹{{ "%.2f"|format(equipment.daily_combined_rate) }}</strong>
+                                    </div>
+                                </div>
+
+                            {% else %}
+
+                                <div class="rounded-3 bg-light p-3 small text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Driver service is not available.
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- CARD FOOTER -->
+                    <div class="border-top p-3 bg-light">
+                        <a href="{{ url_for('renter.equipment_details', equipment_id=equipment.equipment_id) }}"
+                           class="btn btn-adicrop w-100">
+                           View Equipment Details
+                          <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+            <div class="col-12">
+
+                <div class="adicrop-card text-center py-5 px-3">
+
+                    <div class="mb-3">
+                        <i class="bi bi-search text-success" style="font-size: 3rem;"></i>
+                    </div>
+
+                    <h5 class="fw-bold">No Equipment Found</h5>
+
+                    <p class="text-muted mb-3">
+                        No available equipment matches your search.
+                        Try changing your filters.
+                    </p>
+
+                    <a href="{{ url_for('renter.marketplace') }}"
+                       class="btn btn-adicrop">
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

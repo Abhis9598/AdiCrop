@@ -1,0 +1,448 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Equipment | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4">
+        <a href="{{ url_for('renter.equipment_details', equipment_id=equipment.equipment_id) }}"
+           class="text-success text-decoration-none fw-semibold small">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Equipment Details
+        </a>
+
+        <div class="mt-3">
+            <p class="text-success fw-semibold small mb-1">RENTAL REQUEST</p>
+            <h2 class="fw-bold mb-1">Book Your Equipment</h2>
+            <p class="text-muted mb-0">
+                Choose your rental schedule and submit a booking request.
+            </p>
+        </div>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('bookings.create_booking', equipment_id=equipment.equipment_id) }}"
+          id="bookingForm">
+
+        <div class="row g-4">
+
+            <!-- LEFT: BOOKING FORM -->
+            <div class="col-lg-8">
+
+                <!-- RENTAL SCHEDULE -->
+                <div class="adicrop-card p-4 p-md-4 mb-4">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-3 bg-success bg-opacity-10 text-success p-3">
+                            <i class="bi bi-calendar2-week fs-4"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold mb-1">Rental Schedule</h5>
+                            <p class="text-muted small mb-0">
+                                Select when and for how long you need the equipment.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Rental Duration Type
+                        </label>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="border rounded-3 p-3 w-100 h-100"
+                                       style="cursor:pointer;">
+                                    <input type="radio"
+                                           name="duration_type"
+                                           value="hourly"
+                                           checked
+                                           class="form-check-input me-2">
+                                    <i class="bi bi-clock text-success me-2"></i>
+                                    <strong>Hourly Rental</strong>
+                                    <p class="text-muted small mb-0 mt-2">
+                                        Rent equipment by the hour.
+                                    </p>
+                                </label>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="border rounded-3 p-3 w-100 h-100"
+                                       style="cursor:pointer;">
+                                    <input type="radio"
+                                           name="duration_type"
+                                           value="daily"
+                                           class="form-check-input me-2">
+                                    <i class="bi bi-calendar-day text-success me-2"></i>
+                                    <strong>Daily Rental</strong>
+                                    <p class="text-muted small mb-0 mt-2">
+                                        Rent equipment by the day.
+                                    </p>
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="start_datetime"
+                                   class="form-label fw-semibold">
+                                Rental Start Date & Time
+                            </label>
+
+                            <input type="datetime-local"
+                                   name="start_datetime"
+                                   id="start_datetime"
+                                   class="form-control"
+                                   required>
+
+                            <small class="text-muted">
+                                Select a future date and time.
+                            </small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="duration_units"
+                                   class="form-label fw-semibold">
+                                Rental Duration
+                            </label>
+
+                            <input type="number"
+                                   name="duration_units"
+                                   id="duration_units"
+                                   class="form-control"
+                                   min="1"
+                                   max="720"
+                                   value="1"
+                                   required>
+
+                            <small class="text-muted" id="durationHelp">
+                                Enter number of hours.
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DRIVER SELECTION -->
+                <div class="adicrop-card p-4 mb-4">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-3 bg-success bg-opacity-10 text-success p-3">
+                            <i class="bi bi-person-gear fs-4"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold mb-1">Driver Preference</h5>
+                            <p class="text-muted small mb-0">
+                                Choose whether you need an operator.
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if equipment.driver_available %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label class="border rounded-3 p-3 w-100 h-100"
+                                       style="cursor:pointer;">
+                                    <input type="radio"
+                                           name="driver_required"
+                                           value="no"
+                                           checked
+                                           class="form-check-input me-2">
+                                    <strong>Without Driver</strong>
+                                    <p class="text-muted small mt-2 mb-0">
+                                        Equipment only.
+                                    </p>
+                                </label>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="border rounded-3 p-3 w-100 h-100"
+                                       style="cursor:pointer;">
+                                    <input type="radio"
+                                           name="driver_required"
+                                           value="yes"
+                                           class="form-check-input me-2">
+                                    <strong>With Driver</strong>
+                                    <p class="text-muted small mt-2 mb-0">
+                                        Equipment with operator service.
+                                    </p>
+                                </label>
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-info mb-0">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Driver service is not available for this equipment.
+                        </div>
+
+                        <input type="hidden"
+                               name="driver_required"
+                               value="no">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- IMPORTANT INFORMATION -->
+                <div class="rounded-3 p-3"
+                     style="background:#f4f7f3;">
+                    <div class="d-flex gap-3">
+                        <i class="bi bi-shield-check text-success fs-4"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1">Booking Information</h6>
+                            <p class="text-muted small mb-0">
+                                Your request will be sent to the equipment owner.
+                                The booking will remain pending until the owner
+                                responds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: BOOKING SUMMARY -->
+            <div class="col-lg-4">
+
+                <div class="adicrop-card p-4 mb-4">
+
+                    <p class="text-success fw-semibold small mb-1">
+                        EQUIPMENT SUMMARY
+                    </p>
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="rounded-3 bg-success bg-opacity-10 text-success p-3">
+                            <i class="bi bi-gear-fill fs-2"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                {{ equipment.name }}
+                            </h6>
+                            <span class="text-muted small">
+                                {{ equipment.category }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="small mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Owner</span>
+                            <strong>{{ equipment.owner_name }}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Location</span>
+                            <strong class="text-end">{{ equipment.location }}</strong>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h6 class="fw-bold mb-3">Price Estimate</h6>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Rental Rate</span>
+                        <strong id="rateDisplay">₹0.00</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Duration</span>
+                        <strong id="durationDisplay">1 hour</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted small">Driver</span>
+                        <strong id="driverDisplay">Not required</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Estimated Total</span>
+                        <h3 class="fw-bold text-success mb-0"
+                            id="totalDisplay">₹0.00</h3>
+                    </div>
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Final amount will be calculated and verified by the
+                        server when you submit your request.
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-adicrop w-100 mt-4 py-3">
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Submit Booking Request
+                    </button>
+
+                    <a href="{{ url_for('renter.marketplace') }}"
+                       class="btn btn-outline-secondary w-100 mt-2">
+                        Cancel
+                    </a>
+
+                </div>
+
+                <div class="text-center text-muted small">
+                    <i class="bi bi-lock-fill text-success me-1"></i>
+                    Your booking request is securely processed.
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- LIVE PRICE CALCULATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("bookingForm");
+    const durationInput = document.getElementById("duration_units");
+    const startInput = document.getElementById("start_datetime");
+    const durationHelp = document.getElementById("durationHelp");
+
+    const rateDisplay = document.getElementById("rateDisplay");
+    const durationDisplay = document.getElementById("durationDisplay");
+    const driverDisplay = document.getElementById("driverDisplay");
+    const totalDisplay = document.getElementById("totalDisplay");
+
+    const prices = {
+        hourly: {
+            normal: Number("{{ equipment.hourly_rate }}"),
+            driver: Number("{{ equipment.hourly_combined_rate or 0 }}")
+        },
+        daily: {
+            normal: Number("{{ equipment.daily_rate }}"),
+            driver: Number("{{ equipment.daily_combined_rate or 0 }}")
+        }
+    };
+
+    function getDurationType() {
+        return document.querySelector(
+            'input[name="duration_type"]:checked'
+        ).value;
+    }
+
+    function getDriverRequired() {
+        const selected = document.querySelector(
+            'input[name="driver_required"]:checked'
+        );
+
+        return selected ? selected.value === "yes" : false;
+    }
+
+    function updateBookingSummary() {
+
+        const type = getDurationType();
+        const units = Math.max(1, Number(durationInput.value) || 1);
+        const driver = getDriverRequired();
+
+        const rate = driver
+            ? prices[type].driver
+            : prices[type].normal;
+
+        const total = rate * units;
+
+        rateDisplay.textContent = "₹" + rate.toFixed(2);
+
+        durationDisplay.textContent =
+            units + (type === "hourly" ? " hour(s)" : " day(s)");
+
+        driverDisplay.textContent =
+            driver ? "Required" : "Not required";
+
+        totalDisplay.textContent = "₹" + total.toFixed(2);
+    }
+
+    function updateDurationLimit() {
+
+        const type = getDurationType();
+
+        if (type === "hourly") {
+            durationInput.max = 720;
+            durationHelp.textContent = "Enter number of hours (maximum 720).";
+        } else {
+            durationInput.max = 365;
+            durationHelp.textContent = "Enter number of days (maximum 365).";
+        }
+
+        if (Number(durationInput.value) > Number(durationInput.max)) {
+            durationInput.value = 1;
+        }
+
+        updateBookingSummary();
+    }
+
+    // Set minimum date/time using the user's local clock.
+    const now = new Date();
+    now.setSeconds(0, 0);
+
+    const localDateTime = new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 16);
+
+    startInput.min = localDateTime;
+
+    document.querySelectorAll(
+        'input[name="duration_type"], input[name="driver_required"]'
+    ).forEach(function (input) {
+        input.addEventListener("change", function () {
+            updateDurationLimit();
+        });
+    });
+
+    durationInput.addEventListener("input", updateBookingSummary);
+
+    form.addEventListener("submit", function (event) {
+
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            form.reportValidity();
+            return;
+        }
+
+        const selectedDate = new Date(startInput.value);
+
+        if (!startInput.value || selectedDate <= new Date()) {
+            event.preventDefault();
+            alert("Please select a future booking date and time.");
+            return;
+        }
+
+        const units = Number(durationInput.value);
+        const max = Number(durationInput.max);
+
+        if (!Number.isInteger(units) || units < 1 || units > max) {
+            event.preventDefault();
+            alert("Please enter a valid rental duration.");
+        }
+
+    });
+
+    updateDurationLimit();
+
+});
+</script>
+
+{% endblock %}

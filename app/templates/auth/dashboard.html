@@ -1,0 +1,313 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- WELCOME SECTION -->
+    <section class="owner-welcome-banner rounded-4 p-4 p-md-5 mb-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+
+            <div>
+                <p class="owner-banner-label mb-2">
+                    YOUR ADICROP WORKSPACE
+                </p>
+
+                <h2 class="fw-bold text-white mb-2">
+                    Welcome, {{ current_user.name }}!
+                </h2>
+
+                <p class="text-white-50 mb-3">
+                    Manage your agricultural rental activities from one place.
+                </p>
+
+                <span class="badge bg-light text-success px-3 py-2">
+                    <i class="bi bi-person-check me-1"></i>
+                    {{ current_user.role|capitalize }} Account
+                </span>
+            </div>
+
+            <div class="text-white opacity-25 d-none d-md-block">
+                <i class="bi bi-tractor" style="font-size: 5rem;"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKSPACE -->
+    <div class="mb-4">
+
+        <p class="text-success fw-semibold small mb-1">
+            QUICK ACCESS
+        </p>
+
+        <h4 class="fw-bold mb-1">Your Workspace</h4>
+
+        <p class="text-muted mb-0">
+            Access your frequently used AdiCrop features.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        {% if current_user.role == 'owner' %}
+
+            <!-- OWNER DASHBOARD -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('owner.dashboard') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-grid"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Owner Dashboard</h5>
+
+                        <p class="text-muted small mb-3">
+                            View your equipment statistics and rental activity.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Open Dashboard
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- ADD EQUIPMENT -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('owner.add_equipment') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-plus-circle"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Add Equipment</h5>
+
+                        <p class="text-muted small mb-3">
+                            Register your agricultural machinery and make it available for rental.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Add New Equipment
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- MY EQUIPMENT -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('owner.my_equipment') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-tractor"></i>
+                        </div>
+
+                        <h5 class="fw-bold">My Equipment</h5>
+
+                        <p class="text-muted small mb-3">
+                            View, edit and manage your existing equipment listings.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Manage Equipment
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+        {% elif current_user.role == 'renter' %}
+
+            <!-- RENTER DASHBOARD -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('renter.dashboard') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-grid"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Renter Dashboard</h5>
+
+                        <p class="text-muted small mb-3">
+                            View your rental activity and booking statistics.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Open Dashboard
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- MARKETPLACE -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('renter.marketplace') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-shop"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Find Equipment</h5>
+
+                        <p class="text-muted small mb-3">
+                            Explore agricultural machinery available for rent.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Explore Marketplace
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <!-- ADMIN -->
+            <div class="col-md-6 col-xl-4">
+
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="text-decoration-none text-reset">
+
+                    <div class="adicrop-card p-4 h-100">
+
+                        <div class="stat-icon mb-3">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <h5 class="fw-bold">Administration</h5>
+
+                        <p class="text-muted small mb-3">
+                            Access the administrative workspace.
+                        </p>
+
+                        <span class="text-success fw-semibold small">
+                            Open Admin Panel
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="mt-5">
+
+        <p class="text-success fw-semibold small mb-1">
+            ACCOUNT DETAILS
+        </p>
+
+        <h4 class="fw-bold mb-3">Your Account Information</h4>
+
+        <div class="adicrop-card p-4">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">Full Name</p>
+
+                    <h6 class="fw-semibold mb-0">
+                        {{ current_user.name }}
+                    </h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">Email Address</p>
+
+                    <h6 class="fw-semibold mb-0">
+                        {{ current_user.email }}
+                    </h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">Account Type</p>
+
+                    <h6 class="fw-semibold mb-0">
+                        {{ current_user.role|capitalize }}
+                    </h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted small mb-1">Account Status</p>
+
+                    <h6 class="fw-semibold text-success mb-0">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Active
+                    </h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

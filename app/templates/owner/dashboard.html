@@ -1,0 +1,354 @@
+
+{% extends "base.html" %}
+
+{% block title %}Owner Dashboard | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+        <div>
+            <p class="text-success fw-semibold mb-1">
+                OWNER WORKSPACE
+            </p>
+
+            <h1 class="page-heading mb-1">
+                Welcome, {{ current_user.name }}!
+            </h1>
+
+            <p class="page-subtitle mb-0">
+                Manage your agricultural equipment and rental activity.
+            </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+
+            <span class="badge rounded-pill text-bg-success px-3 py-2">
+                 <i class="bi bi-patch-check-fill me-1"></i>
+                 Owner Account
+            </span>
+
+            <a href="{{ url_for('owner.add_equipment') }}"
+               class="btn btn-adicrop">
+                <i class="bi bi-plus-lg me-1"></i>
+                Add Equipment
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME BANNER -->
+    <div class="owner-welcome-banner mb-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+                <span class="owner-banner-label">
+                    YOUR ADICROP OVERVIEW
+                </span>
+
+                <h2 class="text-white fw-bold mt-2 mb-2">
+                    Grow Your Equipment Rental Business
+                </h2>
+
+                <p class="mb-0">
+                    Keep track of your equipment and stay updated
+                    with your customers' booking requests.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <i class="bi bi-tractor owner-banner-icon"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-icon">
+                        <i class="bi bi-tractor"></i>
+                    </div>
+
+                    <span class="stat-label">EQUIPMENT</span>
+                </div>
+
+                <h2 class="stat-number mt-3">
+                    {{ stats.total_equipment }}
+                </h2>
+
+                <p class="stat-description mb-0">
+                    Total listed equipment
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <span class="stat-label">AVAILABLE</span>
+                </div>
+
+                <h2 class="stat-number mt-3">
+                    {{ stats.available_equipment }}
+                </h2>
+
+                <p class="stat-description mb-0">
+                    Equipment available for rent
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar2-check"></i>
+                    </div>
+
+                    <span class="stat-label">BOOKINGS</span>
+                </div>
+
+                <h2 class="stat-number mt-3">
+                    {{ stats.total_bookings }}
+                </h2>
+
+                <p class="stat-description mb-0">
+                    Total booking requests
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="stat-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                    <span class="stat-label">PENDING</span>
+                </div>
+
+                <h2 class="stat-number mt-3">
+                    {{ stats.pending_bookings }}
+                </h2>
+
+                <p class="stat-description mb-0">
+                    Requests awaiting your response
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+    <!-- QUICK ACTIONS -->
+        <div class="row g-3 mb-4">
+
+           <div class="col-12 col-md-4">
+               <a href="{{ url_for('owner.add_equipment') }}"
+                  class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+                <div class="stat-icon">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+                   <h6 class="fw-bold text-dark mb-1">List Equipment</h6>
+                   <p class="page-subtitle mb-0">Add new agricultural equipment</p>
+                </div>
+
+                 </a>
+            </div>
+
+        <div class="col-12 col-md-4">
+             <a href="{{ url_for('owner.my_equipment') }}"
+                class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+             <div class="stat-icon">
+                 <i class="bi bi-gear"></i>
+             </div>
+
+             <div>
+                <h6 class="fw-bold text-dark mb-1">Manage Equipment</h6>
+                <p class="page-subtitle mb-0">Edit and update your listings</p>
+             </div>
+
+            </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+             <a href="{{ url_for('owner.booking_requests') }}"
+                class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+              <div class="stat-icon">
+                 <i class="bi bi-calendar-check"></i>
+              </div>
+
+              <div>
+                  <h6 class="fw-bold text-dark mb-1">Booking Requests</h6>
+                  <p class="page-subtitle mb-0">Review renter requests</p>
+               </div>
+
+            </a>
+        </div>
+
+    </div>
+
+    <!-- RECENT BOOKINGS -->
+    <div class="adicrop-card">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Recent Booking Requests
+                </h5>
+
+                <p class="page-subtitle mb-0">
+                    Latest activity related to your equipment.
+                </p>
+            </div>
+
+            <a href="{{ url_for('owner.booking_requests') }}"
+               class="btn btn-outline-success btn-sm px-3">
+               View All Requests
+              <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+        </div>
+
+
+        {% if recent_bookings %}
+
+        <div class="table-responsive">
+
+            <table class="table align-middle adicrop-table">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Equipment</th>
+                        <th>Renter</th>
+                        <th>Start Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for booking in recent_bookings %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            #{{ booking.booking_id }}
+                        </td>
+
+                        <td>
+                            {{ booking.equipment_name }}
+                        </td>
+
+                        <td>
+                            {{ booking.renter_name }}
+                        </td>
+
+                        <td>
+                            {{ booking.start_datetime.strftime('%d %b %Y') }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            ₹{{ "%.2f"|format(booking.total_price) }}
+                        </td>
+
+                        <td>
+
+                            {% if booking.booking_status == 'pending' %}
+                                <span class="badge text-bg-warning">Pending</span>
+
+                            {% elif booking.booking_status == 'approved' %}
+                                <span class="badge text-bg-success">Approved</span>
+
+                            {% elif booking.booking_status == 'rejected' %}
+                                <span class="badge text-bg-danger">Rejected</span>
+
+                            {% elif booking.booking_status == 'completed' %}
+                                <span class="badge text-bg-primary">Completed</span>
+
+                            {% else %}
+                                <span class="badge text-bg-secondary">Cancelled</span>
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state text-center py-5">
+
+            <div class="empty-state-icon mb-3">
+                <i class="bi bi-calendar2-x"></i>
+            </div>
+
+            <h5 class="fw-bold">
+                No Booking Requests Yet
+            </h5>
+
+            <p class="page-subtitle mb-0">
+                When renters book your equipment, their requests
+                will appear here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FOOTNOTE -->
+    <div class="mt-4 text-center">
+        <p class="page-subtitle">
+            <i class="bi bi-shield-check me-1"></i>
+            Your equipment and booking information is securely linked
+            to your owner account.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

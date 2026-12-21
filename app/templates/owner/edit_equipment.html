@@ -1,0 +1,393 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Equipment | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+        <div>
+            <p class="text-success fw-semibold mb-1">OWNER WORKSPACE</p>
+            <h1 class="page-heading mb-1">Edit Equipment</h1>
+            <p class="page-subtitle mb-0">
+                Update your equipment listing, location and rental pricing.
+            </p>
+        </div>
+
+        <a href="{{ url_for('owner.my_equipment') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to My Equipment
+        </a>
+
+    </div>
+
+
+    <form method="POST" id="editEquipmentForm" novalidate>
+
+        <!-- EQUIPMENT INFORMATION -->
+        <div class="adicrop-card mb-4">
+
+            <div class="form-section-heading mb-4">
+                <div class="form-section-icon">
+                    <i class="bi bi-tractor"></i>
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Equipment Information</h5>
+                    <p class="page-subtitle mb-0">
+                        Update the basic details of your equipment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        Equipment Name <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           maxlength="120"
+                           value="{{ form_data.get('name', '') }}"
+                           placeholder="e.g. Mahindra 575 DI Tractor"
+                           required>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        Category <span class="text-danger">*</span>
+                    </label>
+
+                    <select name="category" class="form-select" required>
+
+                        <option value="" disabled
+                            {% if not form_data.get('category') %}selected{% endif %}>
+                            Select Equipment Category
+                        </option>
+
+                        {% for category in [
+                            'Tractor', 'Harvester', 'Rotavator',
+                            'Cultivator', 'Seed Drill', 'Plough',
+                            'Sprayer', 'Thresher', 'Trailer', 'Other'
+                        ] %}
+
+                            <option value="{{ category }}"
+                                {% if form_data.get('category') == category %}selected{% endif %}>
+                                {{ category }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">
+                        Description
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="4"
+                              maxlength="5000"
+                              placeholder="Describe your equipment, condition and features...">{{ form_data.get('description') or '' }}</textarea>
+
+                    <div class="form-text">
+                        Maximum 5000 characters.
+                    </div>
+                </div>
+
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">
+                        Equipment Location <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="location"
+                           class="form-control"
+                           maxlength="200"
+                           value="{{ form_data.get('location', '') }}"
+                           placeholder="Village, City, District, State"
+                           required>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RENTAL PRICING -->
+        <div class="adicrop-card mb-4">
+
+            <div class="form-section-heading mb-4">
+                <div class="form-section-icon">
+                    <i class="bi bi-currency-rupee"></i>
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Rental Pricing</h5>
+                    <p class="page-subtitle mb-0">
+                        Set equipment-only rental charges.
+                    </p>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        Hourly Rate (₹) <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+
+                        <input type="number"
+                               name="hourly_rate"
+                               id="hourlyRate"
+                               class="form-control"
+                               min="0.01"
+                               max="99999999.99"
+                               step="0.01"
+                               value="{{ form_data.get('hourly_rate', '') }}"
+                               required>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        Daily Rate (₹) <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+
+                        <input type="number"
+                               name="daily_rate"
+                               id="dailyRate"
+                               class="form-control"
+                               min="0.01"
+                               max="99999999.99"
+                               step="0.01"
+                               value="{{ form_data.get('daily_rate', '') }}"
+                               required>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DRIVER OPTIONS -->
+        <div class="adicrop-card mb-4">
+
+            <div class="form-section-heading mb-4">
+                <div class="form-section-icon">
+                    <i class="bi bi-person-gear"></i>
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1">Driver / Operator Service</h5>
+                    <p class="page-subtitle mb-0">
+                        Choose whether you can provide an operator.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="driver-option-box p-3 rounded-3">
+
+                <div class="form-check form-switch">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           role="switch"
+                           name="driver_available"
+                           id="driverAvailable"
+                           {% if form_data.get('driver_available') in [1, '1', 'on', true] %}checked{% endif %}>
+
+                    <label class="form-check-label fw-semibold"
+                           for="driverAvailable">
+                        Driver / Operator Available
+                    </label>
+
+                </div>
+
+                <p class="page-subtitle mt-2 mb-0">
+                    Enable this option if you can provide a driver when requested.
+                </p>
+
+            </div>
+
+
+            <!-- COMBINED PRICING -->
+            <div id="driverPricingSection"
+                 class="mt-4"
+                 {% if form_data.get('driver_available') not in [1, '1', 'on', true] %}hidden{% endif %}>
+
+                <h6 class="fw-bold mb-3">
+                    Equipment + Driver Combined Pricing
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Combined Hourly Rate (₹)
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+
+                            <input type="number"
+                                   name="hourly_combined_rate"
+                                   id="hourlyCombinedRate"
+                                   class="form-control"
+                                   min="0.01"
+                                   max="99999999.99"
+                                   step="0.01"
+                                   value="{{ form_data.get('hourly_combined_rate') or '' }}">
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Combined Daily Rate (₹)
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+
+                            <input type="number"
+                                   name="daily_combined_rate"
+                                   id="dailyCombinedRate"
+                                   class="form-control"
+                                   min="0.01"
+                                   max="99999999.99"
+                                   step="0.01"
+                                   value="{{ form_data.get('daily_combined_rate') or '' }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info small mt-3 mb-0">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Combined rates must be equal to or greater than equipment-only rates.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mb-4">
+
+            <a href="{{ url_for('owner.my_equipment') }}"
+               class="btn btn-light border px-4">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="btn btn-adicrop px-4">
+                <i class="bi bi-check-circle me-2"></i>
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const driverCheckbox = document.getElementById("driverAvailable");
+    const driverSection = document.getElementById("driverPricingSection");
+
+    const hourlyCombined = document.getElementById("hourlyCombinedRate");
+    const dailyCombined = document.getElementById("dailyCombinedRate");
+
+    const hourlyRate = document.getElementById("hourlyRate");
+    const dailyRate = document.getElementById("dailyRate");
+
+    const equipmentForm = document.getElementById("editEquipmentForm");
+
+
+    function toggleDriverPricing() {
+
+        const enabled = driverCheckbox.checked;
+
+        driverSection.hidden = !enabled;
+
+        hourlyCombined.required = enabled;
+        dailyCombined.required = enabled;
+    }
+
+
+    driverCheckbox.addEventListener("change", toggleDriverPricing);
+
+    toggleDriverPricing();
+
+
+    equipmentForm.addEventListener("submit", function (event) {
+
+        if (!equipmentForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+            equipmentForm.classList.add("was-validated");
+            equipmentForm.reportValidity();
+            return;
+        }
+
+        if (driverCheckbox.checked) {
+
+            const hourly = Number(hourlyRate.value);
+            const daily = Number(dailyRate.value);
+
+            const combinedHourly = Number(hourlyCombined.value);
+            const combinedDaily = Number(dailyCombined.value);
+
+            if (combinedHourly < hourly || combinedDaily < daily) {
+
+                event.preventDefault();
+
+                alert(
+                    "Combined rates cannot be lower than equipment-only rates."
+                );
+            }
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

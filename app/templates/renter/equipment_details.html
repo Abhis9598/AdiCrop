@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ equipment.name }} | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+    <div class="mb-4">
+        <a href="{{ url_for('renter.marketplace') }}"
+           class="text-success text-decoration-none fw-semibold small">
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Marketplace
+        </a>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4">
+        <p class="text-success fw-semibold mb-1">EQUIPMENT INFORMATION</p>
+        <h2 class="fw-bold mb-1">{{ equipment.name }}</h2>
+        <p class="text-muted mb-0">
+            Review equipment details and rental pricing before booking.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- MAIN DETAILS -->
+        <div class="col-lg-8">
+
+            <div class="adicrop-card p-4 p-md-5 h-100">
+
+            
+                
+<div class="position-relative bg-light rounded-4 overflow-hidden mb-4"
+     style="height: 320px;">
+
+    {% if equipment.image_url %}
+
+        <img
+            src="{{ equipment.image_url }}"
+            alt="{{ equipment.name }}"
+            class="w-100 h-100"
+            style="object-fit: contain; padding: 15px;"
+        >
+
+    {% else %}
+
+        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-muted">
+            <i class="bi bi-image" style="font-size: 4rem;"></i>
+            <span class="mt-2">Equipment image unavailable</span>
+        </div>
+
+    {% endif %}
+
+    <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-3 px-3 py-2">
+        <i class="bi bi-check-circle me-1"></i>
+        Available
+    </span>
+
+</div>
+<div class="d-flex align-items-center gap-3 mb-3">
+
+    <div class="rounded-3 bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center"
+         style="width: 52px; height: 52px;">
+
+        <i class="bi bi-tools fs-3"></i>
+
+    </div>
+
+    <div>
+        <p class="text-success small fw-semibold mb-1">
+            EQUIPMENT SUMMARY
+        </p>
+    </div>
+
+</div>
+
+                <h3 class="fw-bold mb-2">{{ equipment.name }}</h3>
+
+                <span class="badge bg-light text-success border px-3 py-2">
+                    {{ equipment.category }}
+                </span>
+
+                <hr class="my-4">
+
+                <!-- DESCRIPTION -->
+                <h5 class="fw-bold mb-3">Equipment Description</h5>
+
+                <p class="text-muted" style="line-height: 1.8;">
+                    {{ equipment.description or "No description provided by the owner." }}
+                </p>
+
+                <hr class="my-4">
+
+            
+                <h5 class="fw-bold mb-3">Equipment Information</h5>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="d-flex gap-3">
+                            <div class="text-success fs-4">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <p class="text-muted small mb-1">Location</p>
+                                <h6 class="fw-semibold">{{ equipment.location }}</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex gap-3">
+                            <div class="text-success fs-4">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+                            <div>
+                                <p class="text-muted small mb-1">Equipment Owner</p>
+                                <h6 class="fw-semibold">{{ equipment.owner_name }}</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex gap-3">
+                            <div class="text-success fs-4">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-muted small mb-1">Rental Duration</p>
+                                <h6 class="fw-semibold">Hourly / Daily</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex gap-3">
+                            <div class="text-success fs-4">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div>
+                                <p class="text-muted small mb-1">Driver Service</p>
+                                <h6 class="fw-semibold">
+                                    {% if equipment.driver_available %}
+                                        Available
+                                    {% else %}
+                                        Not Available
+                                    {% endif %}
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RENTAL PRICING -->
+        <div class="col-lg-4">
+
+            <div class="adicrop-card p-4 mb-4">
+
+                <p class="text-success fw-semibold small mb-1">
+                    RENTAL PRICING
+                </p>
+
+                <h5 class="fw-bold mb-4">Choose Your Rental Plan</h5>
+
+                <div class="rounded-3 bg-light p-3 mb-3">
+                    <p class="text-muted small mb-1">Hourly Rental</p>
+                    <h3 class="fw-bold mb-0">
+                        ₹{{ "%.2f"|format(equipment.hourly_rate) }}
+                        <small class="text-muted fs-6 fw-normal">/ hour</small>
+                    </h3>
+                </div>
+
+                <div class="rounded-3 bg-light p-3 mb-4">
+                    <p class="text-muted small mb-1">Daily Rental</p>
+                    <h3 class="fw-bold mb-0">
+                        ₹{{ "%.2f"|format(equipment.daily_rate) }}
+                        <small class="text-muted fs-6 fw-normal">/ day</small>
+                    </h3>
+                </div>
+
+                {% if equipment.driver_available %}
+
+                    <hr>
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="bi bi-person-check text-success me-2"></i>
+                        Rental With Driver
+                    </h6>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">Hourly</span>
+                        <strong>
+                            ₹{{ "%.2f"|format(equipment.hourly_combined_rate) }}
+                        </strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted small">Daily</span>
+                        <strong>
+                            ₹{{ "%.2f"|format(equipment.daily_combined_rate) }}
+                        </strong>
+                    </div>
+
+                {% endif %}
+
+                <hr>
+
+                <div class="alert alert-success small mb-0">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Final rental amount will depend on your selected duration and driver preference.
+                </div>
+
+            </div>
+
+        
+            <div class="adicrop-card p-4">
+
+                <h6 class="fw-bold mb-2">Interested in this equipment?</h6>
+
+                <p class="text-muted small mb-3">
+                    You can proceed to request a rental in the next step.
+                </p>
+
+                <a href="{{ url_for('bookings.create_booking', equipment_id=equipment.equipment_id) }}"
+                   class="btn btn-adicrop w-100">
+                   <i class="bi bi-calendar-check me-2"></i>
+                    Request Booking
+                </a>
+
+                <a href="{{ url_for('renter.my_bookings') }}"
+                   class="btn btn-outline-success w-100 mt-2">
+                   <i class="bi bi-clock-history me-2"></i>
+                    My Bookings
+                </a>
+
+                <p class="text-muted text-center small mt-3 mb-0">
+                    <i class="bi bi-shield-check text-success me-1"></i>
+                    Review all rental details before booking.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

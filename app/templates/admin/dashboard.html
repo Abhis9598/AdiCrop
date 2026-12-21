@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="mb-4">
+        <p class="text-success fw-semibold mb-1">ADMIN PANEL</p>
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-secondary">Overview of AdiCrop platform.</p>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+                <p class="stat-label">Total Users</p>
+                <h2 class="stat-number">{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-tractor"></i>
+                </div>
+                <p class="stat-label">Total Equipment</p>
+                <h2 class="stat-number">{{ total_equipment }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <p class="stat-label">Total Bookings</p>
+                <h2 class="stat-number">{{ total_bookings }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    
+<!-- MANAGEMENT SECTION -->
+<div class="mt-5">
+
+    <h5 class="fw-bold mb-3">Platform Management</h5>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+            <a href="{{ url_for('admin.manage_users') }}"
+               class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark mb-1">Manage Users</h6>
+                    <p class="page-subtitle mb-0">View, block and manage accounts</p>
+                </div>
+
+                <i class="bi bi-arrow-right ms-auto text-success"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <a href="{{ url_for('admin.manage_equipment') }}"
+               class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+                <div class="stat-icon">
+                    <i class="bi bi-tractor"></i>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark mb-1">Manage Equipment</h6>
+                    <p class="page-subtitle mb-0">Monitor platform listings</p>
+                </div>
+
+                <i class="bi bi-arrow-right ms-auto text-success"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <a href="{{ url_for('admin.manage_bookings') }}"
+               class="adicrop-card d-flex align-items-center gap-3 text-decoration-none h-100">
+
+                <div class="stat-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark mb-1">Manage Bookings</h6>
+                    <p class="page-subtitle mb-0">Monitor all rental requests</p>
+                </div>
+
+                <i class="bi bi-arrow-right ms-auto text-success"></i>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+
+{% endblock %}

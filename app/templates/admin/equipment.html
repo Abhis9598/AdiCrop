@@ -1,0 +1,421 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Equipment | AdiCrop{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-lg-5 py-4">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+        <div>
+            <p class="text-success fw-semibold mb-1">
+                ADMIN PANEL
+            </p>
+
+            <h2 class="fw-bold mb-1">
+                Equipment Management
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Monitor and manage all equipment listed on AdiCrop.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-outline-success">
+            <i class="bi bi-arrow-left me-1"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="adicrop-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary small mb-1">
+                            Total Listings
+                        </p>
+
+                        <h3 class="fw-bold mb-0">
+                            {{ equipment_list|length }}
+                        </h3>
+                    </div>
+
+                    <div class="rounded-3 bg-success bg-opacity-10 p-3 text-success">
+                        <i class="bi bi-tractor fs-3"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="adicrop-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary small mb-1">
+                            Available Equipment
+                        </p>
+
+                        <h3 class="fw-bold mb-0">
+                            {{ equipment_list|selectattr('availability', 'equalto', 'available')|list|length }}
+                        </h3>
+                    </div>
+
+                    <div class="rounded-3 bg-success bg-opacity-10 p-3 text-success">
+                        <i class="bi bi-check-circle fs-3"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="adicrop-card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary small mb-1">
+                            Unavailable Equipment
+                        </p>
+
+                        <h3 class="fw-bold mb-0">
+                            {{ equipment_list|rejectattr('availability', 'equalto', 'available')|list|length }}
+                        </h3>
+                    </div>
+
+                    <div class="rounded-3 bg-warning bg-opacity-10 p-3 text-warning">
+                        <i class="bi bi-clock-history fs-3"></i>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- EQUIPMENT TABLE -->
+    <div class="adicrop-card p-3 p-md-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+            <div>
+                <h5 class="fw-bold mb-1">
+                    All Equipment Listings
+                </h5>
+
+                <p class="text-secondary small mb-0">
+                    Search, filter and review registered equipment.
+                </p>
+            </div>
+
+            <span class="badge bg-success px-3 py-2">
+                {{ equipment_list|length }} Total Listings
+            </span>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-lg-5">
+                <label class="form-label small fw-semibold">
+                    Search Equipment
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text bg-light">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input type="text"
+                           id="equipmentSearch"
+                           class="form-control"
+                           placeholder="Search name or location...">
+                </div>
+            </div>
+
+
+            <div class="col-lg-3">
+                <label class="form-label small fw-semibold">
+                    Category
+                </label>
+
+                <select id="categoryFilter" class="form-select">
+                    <option value="">All Categories</option>
+
+                    {% for category in equipment_list|map(attribute='category')|unique|sort %}
+                        <option value="{{ category }}">
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="col-lg-3">
+                <label class="form-label small fw-semibold">
+                    Availability
+                </label>
+
+                <select id="availabilityFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Available">Available</option>
+                    <option value="Unavailable">Unavailable</option>
+                </select>
+            </div>
+
+
+            <div class="col-lg-1 d-flex align-items-end">
+                <button type="button"
+                        id="resetFilters"
+                        class="btn btn-outline-secondary w-100"
+                        title="Reset filters">
+
+                    <i class="bi bi-arrow-counterclockwise"></i>
+
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- RESULTS COUNT -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+
+            <span class="text-secondary small">
+                Showing <strong id="visibleCount">{{ equipment_list|length }}</strong>
+                of {{ equipment_list|length }} listings
+            </span>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="table align-middle adicrop-table">
+
+                <thead>
+                    <tr>
+                        <th class="py-3">ID</th>
+                        <th class="py-3">Equipment</th>
+                        <th class="py-3">Category</th>
+                        <th class="py-3">Location</th>
+                        <th class="py-3">Hourly Rate</th>
+                        <th class="py-3">Daily Rate</th>
+                        <th class="py-3">Availability</th>
+                    </tr>
+                </thead>
+
+
+                <tbody id="equipmentTableBody">
+
+                    {% for item in equipment_list %}
+
+                    <tr class="equipment-row"
+                        data-name="{{ item.name|lower }}"
+                        data-location="{{ item.location|lower }}"
+                        data-category="{{ item.category }}"
+                        data-availability="{{ item.availability }}">
+
+                        <td class="text-secondary small">
+                            #{{ item.equipment_id }}
+                        </td>
+
+
+                        <td>
+                            <div class="fw-semibold">
+                                {{ item.name }}
+                            </div>
+
+                            <small class="text-secondary">
+                                Equipment ID: {{ item.equipment_id }}
+                            </small>
+                        </td>
+
+
+                        <td>
+                            <span class="badge bg-light text-dark border">
+                                {{ item.category }}
+                            </span>
+                        </td>
+
+
+                        <td>
+                            <i class="bi bi-geo-alt text-success me-1"></i>
+                            {{ item.location }}
+                        </td>
+
+
+                        <td class="fw-semibold">
+                            ₹{{ item.hourly_rate }}
+                        </td>
+
+
+                        <td class="fw-semibold">
+                            ₹{{ item.daily_rate }}
+                        </td>
+
+
+                        <td>
+
+                            {% if item.availability|string|lower == 'available' %}
+
+                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                              Available
+                            </span>
+
+                         {% else %}
+
+                            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2">
+                              Unavailable
+                           </span>
+
+                          {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="text-center py-5">
+
+                            <i class="bi bi-tractor fs-1 text-secondary"></i>
+
+                            <h6 class="fw-bold mt-3">
+                                No Equipment Found
+                            </h6>
+
+                            <p class="text-secondary small mb-0">
+                                Equipment listings will appear here.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+
+                    <tr id="noResults" style="display: none;">
+                        <td colspan="7" class="text-center py-5">
+
+                            <i class="bi bi-search fs-1 text-secondary"></i>
+
+                            <h6 class="fw-bold mt-3">
+                                No Matching Equipment
+                            </h6>
+
+                            <p class="text-secondary small mb-0">
+                                Try changing your search or filters.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FILTER SCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("equipmentSearch");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const availabilityFilter = document.getElementById("availabilityFilter");
+    const resetButton = document.getElementById("resetFilters");
+
+    const rows = document.querySelectorAll(".equipment-row");
+    const visibleCount = document.getElementById("visibleCount");
+    const noResults = document.getElementById("noResults");
+
+    function filterEquipment() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const categoryValue = categoryFilter.value.toLowerCase();
+        const availabilityValue = availabilityFilter.value.toLowerCase();
+
+        let count = 0;
+
+        rows.forEach(function (row) {
+
+            const name = row.dataset.name;
+            const location = row.dataset.location;
+            const category = row.dataset.category.toLowerCase();
+            const availability = row.dataset.availability.toLowerCase();
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                location.includes(searchValue);
+
+            const matchesCategory =
+                !categoryValue || category === categoryValue;
+
+            const matchesAvailability =
+                !availabilityValue || availability === availabilityValue;
+
+            const isVisible =
+                matchesSearch &&
+                matchesCategory &&
+                matchesAvailability;
+
+            row.style.display = isVisible ? "" : "none";
+
+            if (isVisible) {
+                count++;
+            }
+
+        });
+
+        visibleCount.textContent = count;
+
+        noResults.style.display = count === 0 ? "" : "none";
+    }
+
+
+    searchInput.addEventListener("input", filterEquipment);
+
+    categoryFilter.addEventListener("change", filterEquipment);
+
+    availabilityFilter.addEventListener("change", filterEquipment);
+
+
+    resetButton.addEventListener("click", function () {
+
+        searchInput.value = "";
+        categoryFilter.value = "";
+        availabilityFilter.value = "";
+
+        filterEquipment();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

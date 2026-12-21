@@ -1,0 +1,332 @@
+
+{% extends "base.html" %}
+
+{% block title %}AdiCrop | Agricultural Equipment Rental{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(120deg, #103723, #236443);
+        color: white;
+        padding: 85px 0;
+        border-radius: 0 0 28px 28px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.2rem, 5vw, 3.7rem);
+        font-weight: 800;
+        line-height: 1.15;
+    }
+
+    .hero-text {
+        color: #dceade;
+        font-size: 1.08rem;
+        max-width: 570px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+        border-radius: 24px;
+        background: linear-gradient(145deg, #d9edc9, #8dbb83);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #174a32;
+    }
+
+    .feature-card {
+        background: white;
+        border: 1px solid #e8eee7;
+        border-radius: 16px;
+        padding: 28px;
+        height: 100%;
+        transition: transform .2s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #eaf4e7;
+        color: #23834e;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 18px;
+    }
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    .cta-section {
+        background: #174a32;
+        color: white;
+        border-radius: 22px;
+        padding: 45px 25px;
+    }
+
+    .btn-hero {
+        background: #a7d977;
+        color: #103723;
+        font-weight: 700;
+        padding: 12px 25px;
+        border: none;
+    }
+
+    .btn-hero:hover {
+        background: #bce695;
+        color: #103723;
+    }
+
+    .section-heading {
+        color: #174a32;
+        font-weight: 800;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container px-lg-5">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+                <span class="badge rounded-pill bg-light text-success px-3 py-2 mb-4">
+                    Agricultural Equipment Rental Platform
+                </span>
+
+                <h1 class="hero-title mb-4">
+                    The Right Equipment.
+                    <span style="color:#a7d977;">Right When You Need It.</span>
+                </h1>
+
+                <p class="hero-text mb-4">
+                    AdiCrop connects farmers with agricultural equipment owners.
+                    Rent machinery when needed or list your unused equipment
+                    and earn through rentals.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('auth.register') }}"
+                       class="btn btn-hero">
+                        Get Started
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="{{ url_for('auth.login') }}"
+                       class="btn btn-outline-light px-4 py-3">
+                        Login
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual p-4">
+                    <div class="text-center">
+                        <i class="bi bi-tractor"
+                           style="font-size: 115px;"></i>
+                        <h4 class="fw-bold mt-3">Smart Farming Starts Here</h4>
+                        <p class="mb-0">Connecting Farmers Through Technology</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container px-lg-5 text-center">
+
+        <p class="text-success fw-bold mb-2">WELCOME TO ADICROP</p>
+
+        <h2 class="section-heading mb-3">
+            Making Agricultural Equipment Accessible
+        </h2>
+
+        <p class="text-secondary mx-auto" style="max-width:750px;">
+            Farmers can access the machinery they need without purchasing
+            every piece of equipment. Equipment owners can list available
+            machinery and generate rental income.
+        </p>
+
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container px-lg-5">
+
+        <div class="text-center mb-5">
+            <h2 class="section-heading">What You Can Do With AdiCrop</h2>
+            <p class="text-secondary">
+                One platform for equipment owners and farmers.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-tractor"></i>
+                    </div>
+                    <h5 class="fw-bold">List Your Equipment</h5>
+                    <p class="text-secondary mb-0">
+                        Equipment owners can list available agricultural
+                        machinery and earn rental income.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h5 class="fw-bold">Find Equipment</h5>
+                    <p class="text-secondary mb-0">
+                        Farmers can explore equipment according to their
+                        category, location and requirements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h5 class="fw-bold">Book Easily</h5>
+                    <p class="text-secondary mb-0">
+                        Request equipment for hourly or daily rental
+                        according to farming needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+                    <h5 class="fw-bold">Driver Support</h5>
+                    <p class="text-secondary mb-0">
+                        Renters can request an operator when the
+                        equipment owner offers driver services.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <h5 class="fw-bold">Flexible Duration</h5>
+                    <p class="text-secondary mb-0">
+                        Choose hourly or daily rental durations
+                        based on your requirements.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h5 class="fw-bold">Connect Farmers</h5>
+                    <p class="text-secondary mb-0">
+                        Bring equipment owners and farmers together
+                        through a common digital platform.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container px-lg-5">
+
+        <div class="text-center mb-5">
+            <h2 class="section-heading">How AdiCrop Works</h2>
+            <p class="text-secondary">
+                Get started in three simple steps.
+            </p>
+        </div>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon mx-auto">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <h5 class="fw-bold">1. Create Account</h5>
+                    <p class="text-secondary mb-0">
+                        Register as an equipment owner or renter.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon mx-auto">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h5 class="fw-bold">2. Find or List</h5>
+                    <p class="text-secondary mb-0">
+                        Search for machinery or list your available equipment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon mx-auto">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h5 class="fw-bold">3. Request Booking</h5>
+                    <p class="text-secondary mb-0">
+                        Submit a rental request and manage the booking.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container px-lg-5">
+        <div class="cta-section text-center">
+
+            <h2 class="fw-bold mb-3">
+                Ready to Get Started?
+            </h2>
+
+            <p class="mb-4">
+                Join AdiCrop and make agricultural equipment
+                more accessible.
+            </p>
+
+            <a href="{{ url_for('auth.register') }}"
+               class="btn btn-hero">
+                Create Your Account
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
